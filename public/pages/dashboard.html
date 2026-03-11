@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - BankLitto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/pages/dashboard.html" class="logo">
+        <div class="logo-icon">B</div>
+        BankLitto
+      </a>
+      <div class="nav-user">
+        <span class="nav-user-name" id="navUserName">Carregando...</span>
+        <button class="btn-logout" id="btnLogout">Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container dashboard">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1 id="greeting">Olá!</h1>
+      <p>Confira o resumo da sua conta</p>
+    </div>
+
+    <!-- Saldo -->
+    <div class="balance-card">
+      <div class="label">Saldo disponível</div>
+      <div class="amount" id="saldo">R$ 0,00</div>
+      <div class="balance-info">
+        <span>🏦 Ag: <strong id="agencia">0001</strong></span>
+        <span>💳 Conta: <strong id="numeroConta">--------</strong></span>
+        <span>📋 Tipo: <strong id="tipoConta">Corrente</strong></span>
+      </div>
+    </div>
+
+    <!-- Ações -->
+    <div class="actions-grid">
+      <div class="action-card" onclick="openModal('deposito')">
+        <div class="action-icon deposit">💰</div>
+        <h3>Depositar</h3>
+        <p>Adicione saldo à conta</p>
+      </div>
+      <div class="action-card" onclick="openModal('saque')">
+        <div class="action-icon withdraw">🏧</div>
+        <h3>Sacar</h3>
+        <p>Retire dinheiro da conta</p>
+      </div>
+      <div class="action-card" onclick="openModal('transferencia')">
+        <div class="action-icon transfer">📤</div>
+        <h3>Transferir</h3>
+        <p>Envie para outra conta</p>
+      </div>
+      <div class="action-card" onclick="loadExtrato()">
+        <div class="action-icon statement">📄</div>
+        <h3>Extrato</h3>
+        <p>Veja suas transações</p>
+      </div>
+    </div>
+
+    <!-- Alertas -->
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Últimas Transações -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Últimas Transações</h3>
+      </div>
+      <ul class="transactions-list" id="transactionsList">
+        <li class="empty-state">
+          <div class="empty-state-icon">📋</div>
+          <p>Nenhuma transação ainda</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal Depósito -->
+  <div class="modal-overlay" id="modalDeposito">
+    <div class="modal">
+      <h3>💰 Fazer Depósito</h3>
+      <form id="depositoForm">
+        <div class="form-group">
+          <label for="valorDeposito">Valor (R$)</label>
+          <input type="number" id="valorDeposito" class="form-control" placeholder="0,00" step="0.01" min="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="descDeposito">Descrição (opcional)</label>
+          <input type="text" id="descDeposito" class="form-control" placeholder="Ex: Salário">
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('deposito')">Cancelar</button>
+          <button type="submit" class="btn btn-success" style="flex:1;">Depositar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Saque -->
+  <div class="modal-overlay" id="modalSaque">
+    <div class="modal">
+      <h3>🏧 Fazer Saque</h3>
+      <form id="saqueForm">
+        <div class="form-group">
+          <label for="valorSaque">Valor (R$)</label>
+          <input type="number" id="valorSaque" class="form-control" placeholder="0,00" step="0.01" min="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="descSaque">Descrição (opcional)</label>
+          <input type="text" id="descSaque" class="form-control" placeholder="Ex: Conta de luz">
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('saque')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Sacar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Transferência -->
+  <div class="modal-overlay" id="modalTransferencia">
+    <div class="modal">
+      <h3>📤 Fazer Transferência</h3>
+      <form id="transferenciaForm">
+        <div class="form-group">
+          <label for="contaDestino">Número da Conta Destino</label>
+          <input type="text" id="contaDestino" class="form-control" placeholder="Número da conta" required>
+        </div>
+        <div class="form-group">
+          <label for="valorTransferencia">Valor (R$)</label>
+          <input type="number" id="valorTransferencia" class="form-control" placeholder="0,00" step="0.01" min="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="descTransferencia">Descrição (opcional)</label>
+          <input type="text" id="descTransferencia" class="form-control" placeholder="Ex: Aluguel">
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('transferencia')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Transferir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2024 BankLitto. Projeto Full Stack por Matheus Melo.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

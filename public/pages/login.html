@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - BankLitto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="text-center mb-3">
+        <a href="/" class="logo" style="justify-content: center;">
+          <div class="logo-icon">B</div>
+          BankLitto
+        </a>
+      </div>
+
+      <h2 class="text-center">Bem-vindo de volta</h2>
+      <p class="subtitle text-center">Entre na sua conta para continuar</p>
+
+      <div id="alertBox" class="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" class="form-control" placeholder="Sua senha" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btnLogin">
+          Entrar
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Não tem uma conta? <a href="/pages/cadastro.html">Abra sua conta</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

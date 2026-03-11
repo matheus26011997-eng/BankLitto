@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrir Conta - BankLitto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card wide">
+      <div class="text-center mb-3">
+        <a href="/" class="logo" style="justify-content: center;">
+          <div class="logo-icon">B</div>
+          BankLitto
+        </a>
+      </div>
+
+      <h2 class="text-center">Abra sua conta</h2>
+      <p class="subtitle text-center">Preencha seus dados para começar</p>
+
+      <div id="alertBox" class="alert"></div>
+
+      <form id="cadastroForm">
+        <!-- Dados Pessoais -->
+        <div class="form-section-title">Dados Pessoais</div>
+
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" class="form-control" placeholder="000.000.000-00" required maxlength="14">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone" class="form-control" placeholder="(00) 00000-0000" required maxlength="15">
+          </div>
+          <div class="form-group">
+            <label for="dataNascimento">Data de Nascimento</label>
+            <input type="date" id="dataNascimento" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" class="form-control" placeholder="Mínimo 6 caracteres" required minlength="6">
+        </div>
+
+        <!-- Endereço -->
+        <div class="form-section-title">Endereço</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" class="form-control" placeholder="00000-000" required maxlength="9">
+          </div>
+          <div class="form-group">
+            <label for="estado">Estado</label>
+            <select id="estado" class="form-control" required>
+              <option value="">Selecione</option>
+              <option value="AC">Acre</option>
+              <option value="AL">Alagoas</option>
+              <option value="AP">Amapá</option>
+              <option value="AM">Amazonas</option>
+              <option value="BA">Bahia</option>
+              <option value="CE">Ceará</option>
+              <option value="DF">Distrito Federal</option>
+              <option value="ES">Espírito Santo</option>
+              <option value="GO">Goiás</option>
+              <option value="MA">Maranhão</option>
+              <option value="MT">Mato Grosso</option>
+              <option value="MS">Mato Grosso do Sul</option>
+              <option value="MG">Minas Gerais</option>
+              <option value="PA">Pará</option>
+              <option value="PB">Paraíba</option>
+              <option value="PR">Paraná</option>
+              <option value="PE">Pernambuco</option>
+              <option value="PI">Piauí</option>
+              <option value="RJ">Rio de Janeiro</option>
+              <option value="RN">Rio Grande do Norte</option>
+              <option value="RS">Rio Grande do Sul</option>
+              <option value="RO">Rondônia</option>
+              <option value="RR">Roraima</option>
+              <option value="SC">Santa Catarina</option>
+              <option value="SP">São Paulo</option>
+              <option value="SE">Sergipe</option>
+              <option value="TO">Tocantins</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" class="form-control" placeholder="Sua cidade" required>
+          </div>
+          <div class="form-group">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" class="form-control" placeholder="Seu bairro" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="flex: 3;">
+            <label for="rua">Rua</label>
+            <input type="text" id="rua" class="form-control" placeholder="Nome da rua" required>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label for="numero">Número</label>
+            <input type="text" id="numero" class="form-control" placeholder="Nº" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="complemento">Complemento (opcional)</label>
+          <input type="text" id="complemento" class="form-control" placeholder="Apt, Bloco, etc.">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block mt-2" id="btnCadastro">
+          Criar minha conta
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Já tem uma conta? <a href="/pages/login.html">Faça login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cadastro.js"></script>
+</body>
+</html>
